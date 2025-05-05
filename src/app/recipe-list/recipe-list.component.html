@@ -1,0 +1,7 @@
+<h2>Recetas disponibles</h2>
+<ul>
+  <li *ngFor="let receta of recetas">
+    <strong>{{ receta.titulo }}</strong> — {{ receta.descripcion }}
+    <a [routerLink]="['/receta', receta.id]">Ver detalles</a>
+  </li>
+</ul>
