@@ -1,24 +1,49 @@
-import { Component, OnInit } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { RecetaService } from '../receta.service';
 import { Receta } from '../receta.model';
 
 @Component({
-  selector: 'app-recipe-detail',
-  templateUrl: './recipe-detail.component.html',
-  styleUrls: ['./recipe-detail.component.css'],
-  standalone: false
+  selector: 'app-add-recipe',
+  templateUrl: './add-recipe.component.html',
+  styleUrls: ['./add-recipe.component.css'],
+  standalone:false
 })
-export class RecipeDetailComponent implements OnInit {
-  receta: Receta | undefined;
+export class AddRecipeComponent {
+  nuevaReceta: {
+    titulo: string;
+    descripcion: string;
+    ingredientes: string;
+    pasos: string;
+  } = {
+    titulo: '',
+    descripcion: '',
+    ingredientes: '',
+    pasos: ''
+  };
 
-  constructor(
-    private route: ActivatedRoute,
-    private recetaService: RecetaService
-  ) {}
+  constructor(private recetaService: RecetaService, private router: Router) {}
 
-  ngOnInit(): void {
-    const id = Number(this.route.snapshot.paramMap.get('id'));
-    this.receta = this.recetaService.getRecetaPorId(id);
+  onSubmit() {
+    const nueva: Receta = {
+      id: Date.now(),
+      titulo: this.nuevaReceta.titulo,
+      descripcion: this.nuevaReceta.descripcion,
+      ingredientes: this.nuevaReceta.ingredientes
+        .split(',')
+        .map(i => i.trim()),
+      pasos: this.nuevaReceta.pasos
+    };
+
+    this.recetaService.agregarReceta(nueva);
+
+    this.nuevaReceta = {
+      titulo: '',
+      descripcion: '',
+      ingredientes: '',
+      pasos: ''
+    };
+
+    this.router.navigate(['/recetas']);
   }
 }

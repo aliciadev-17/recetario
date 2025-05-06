@@ -16,17 +16,17 @@ export class RecetaService {
     {
       id: 2,
       titulo: 'Gazpacho andaluz',
-      descripcion: 'Refrescante sopa fría de tomate',
-      ingredientes: ['Tomate', 'Pepino', 'Pimiento', 'Ajo', 'Pan', 'Aceite', 'Vinagre'],
+      descripcion: 'Sopa fría de tomate',
+      ingredientes: ['Tomate', 'Pimiento', 'Pepino', 'Pan', 'Ajo'],
       pasos: 'Triturar todo y servir frío.'
     }
   ];
 
   getRecetas(): Receta[] {
-    return this.recetas;
+    return [...this.recetas]; // evitar duplicados por referencia
   }
-  getRecetaPorId(id: number): Receta | undefined {
-    return this.recetas.find(receta => receta.id === id);
+
+  agregarReceta(receta: Receta) {
+    this.recetas.push(receta);
   }
-  
 }
